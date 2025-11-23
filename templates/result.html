@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMI Result - Nutricare</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7f7f7; }
+        .container { max-width: 500px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        h1 { color: #2d7a2d; text-align: center; }
+        .chart { text-align: center; margin: 20px 0; }
+        a { display: block; margin-top: 20px; text-align: center; color: #2d7a2d; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Your BMI Result</h1>
+        <div class="chart">
+            <svg width="180" height="180" viewBox="0 0 180 180">
+                <circle cx="90" cy="90" r="80" stroke="#eee" stroke-width="16" fill="none" />
+                <circle cx="90" cy="90" r="80" stroke="#2d7a2d" stroke-width="16" fill="none"
+                    stroke-dasharray="{{ 2.513 * bmi }}, 502" stroke-linecap="round"
+                    transform="rotate(-90 90 90)" />
+                <text x="90" y="100" text-anchor="middle" font-size="32" fill="#2d7a2d">{{ bmi }}</text>
+                <text x="90" y="130" text-anchor="middle" font-size="16" fill="#888">BMI</text>
+            </svg>
+            <div style="color: #888; font-size: 14px; margin-top: 8px;">Your BMI visualized</div>
+        </div>
+        <p><strong>Status:</strong> {{ status }}</p>
+        <p><strong>Dietary Suggestion:</strong> {{ suggestion }}</p>
+        <a href="/">Back</a>
+    </div>
+</body>
+</html>
